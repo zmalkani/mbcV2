@@ -23,7 +23,7 @@ struct Sensor {
 };
 
 struct Ride {
-    static constexpr float circumference = 2.136f;
+    static constexpr float circumference = 1.736f;
     Sensor crank, wheel;
     float meters = 0;
     bool running = false, paused = false;
