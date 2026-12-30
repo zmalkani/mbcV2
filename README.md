@@ -1,6 +1,6 @@
-# MBC · CYD
+# MBC v2
 
-PlatformIO Arduino firmware for the ESP32-2432S028R with ILI9341 display and XPT2046 resistive touch. Based on the original `MBC_V7_328P.ino` sketch.
+PlatformIO Arduino firmware for the ESP32-2432S028R with ILI9341 display and XPT2046 resistive touch. Based on the original `MBC_V7_328P.ino` sketch from version one
 
 ## Wiring
 
