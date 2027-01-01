@@ -296,7 +296,11 @@ void setup() {
     lcd.setTextDatum(MC_DATUM);
     lcd.setTextColor(TFT_BLACK);
     lcd.drawString("MBC", 120, 160, 4);
+#ifdef MBC_DEVKIT
+    touchBus.begin(25, 34, 32, 33);
+#else
     touchBus.begin(25, 39, 32, 33);
+#endif
     touch.begin(touchBus);
     touch.setRotation(0);
     tile.setColorDepth(8);
@@ -306,7 +310,11 @@ void setup() {
     delay(2500);
     lcd.fillScreen(TFT_WHITE);
     lcd.drawString("V7 Software", 120, 142, 4);
+#ifdef MBC_DEVKIT
+    lcd.drawString("ESP32 DevKit", 120, 176, 2);
+#else
     lcd.drawString("ESP32 CYD 2432S028R", 120, 176, 2);
+#endif
     delay(2000);
     bluetooth.begin();
     lcd.fillScreen(TFT_WHITE);

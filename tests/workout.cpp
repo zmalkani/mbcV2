@@ -34,7 +34,7 @@ int main() {
         w.sample(t % 1000 == 0, t % 500 == 0, 1000 + t + (t > 30000 ? 10000 : 0));
     }
     assert(w.finished && w.ride.elapsed == 120000 && w.history.count == 60);
-    assert(w.avgCadence() == 60 && std::abs(w.avgSpeed() - 15.3792f) < .001);
+    assert(w.avgCadence() == 60 && std::abs(w.avgSpeed() - (Ride::circumference * 7.2f)) < .001);
     w.sample(false, false, 145000);
     assert(w.ride.elapsed == 120000);
     w.startStop(146000);

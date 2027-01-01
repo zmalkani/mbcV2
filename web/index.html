@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBC v2 • Firmware installer</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f5ef;color:#191d19;font:16px/1.5 system-ui,sans-serif;margin:auto;width:min(960px,90%)}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+header{border-bottom:1px solid #cacec5}
+b{font-size:24px;font-weight:900;letter-spacing:-1px;font-style:italic}
+a{color:inherit;text-underline-offset:4px}
+main{display:grid;grid-template-columns:40% 1fr;margin-top:clamp(24px,8vh,84px);background:white;border-radius:22px;overflow:hidden;border:1px solid #dddfd6}
+aside{background:#ffda47;display:grid;place-content:center;padding:32px;text-align:center}
+svg{width:100%;max-width:270px;margin:auto}
+section{padding:clamp(24px,4vw,50px)}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.06;letter-spacing:-.055em;margin:0}
+p,footer,details{font-size:14px;color:#505650}
+label{display:block;margin:26px 0 6px;font-size:14px;font-weight:650}
+select,button{display:block;width:100%;font:inherit;border:1px solid #b6bbb4;border-radius:10px;padding:14px;background:white;color:inherit}
+button{cursor:pointer;background:#1a201d;color:white;font-weight:650;border:0}
+button:hover{background:#343e37}
+esp-web-install-button{display:block;margin-top:20px}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:12px}
+small{font:600 12px monospace;letter-spacing:.08em}
+#state{padding:12px;background:#f5f5ef;border-radius:8px}
+#warning{font-size:13px}
+@media(max-width:700px){main{display:block}aside{padding:14px}svg{height:140px}footer{flex-wrap:wrap}}
+</style>
+<header><b>MBC v2</b><a href="https://github.com/zmalkani/mbcV2">GitHub ↗</a></header>
+<main>
+<aside>
+<svg viewBox="0 0 260 330" aria-hidden="true">
+ <g transform="rotate(-8 130 165)" stroke="#1a201d" stroke-width="3">
+ <rect x="27" y="19" width="210" height="296" rx="10" fill="#1a201d"/>
+ <rect x="22" y="12" width="210" height="296" rx="10" fill="#ffe780"/>
+ <g fill="#fff7c9"><circle cx="34" cy="24" r="5"/><circle cx="220" cy="24" r="5"/><circle cx="34" cy="296" r="5"/><circle cx="220" cy="296" r="5"/></g>
+ <rect x="39" y="30" width="176" height="258" rx="5" fill="#1a201d"/>
+ <rect x="47" y="40" width="160" height="236" fill="#fcfdf5"/>
+ <path d="M48 74H206M48 150H206M48 220H206" stroke-width="1.5"/>
+ <path d="M58 257l13 -8 10 3 15 -12 16 5 17 -17 15 11 17 -7 14 9 19 -12" fill="none"/>
+ <g stroke="none" font-family="Arial,sans-serif" font-weight="bold">
+ <text x="58" y="63" font-size="14">MBC</text><text x="195" y="63" text-anchor="end" font-size="12">12:48</text>
+ <text x="58" y="96" font-size="12">SPEED · KM/H</text><text x="195" y="140" text-anchor="end" font-size="48">32.4</text>
+ <text x="58" y="171" font-size="12">CADENCE · RPM</text><text x="195" y="211" text-anchor="end" font-size="44">92</text>
+ </g></g>
+</svg>
+<small>BIKE COMPUTER / 240 × 320</small>
+</aside>
+<section>
+<h1>Install firmware</h1>
+<p>Connect your bike computer with a USB data cable. Close any serial monitors before choosing a port.</p>
+<label for="board">Board and display</label>
+<select id="board">
+<option value="cyd">2.8″ CYD · ILI9341</option>
+<option value="cyd-st7789">2.8″ CYD · ST7789</option>
+<option value="devkit">ESP32 DevKit · ILI9341</option>
+</select>
+<p id="hint"></p>
+<details><summary>Check wiring and compatibility</summary>
+<p>Classic ESP32 with 4 MB flash and XPT2046 resistive touch. S2, S3, C3, C6 and capacitive displays are unsupported. Match the panel controller manually. USB port count alone can be misleading.</p>
+<p id="pins"></p>
+<p>Reed switches to ground · cadence GPIO 22, wheel GPIO 27. Wheel circumference 1,736 mm.</p></details>
+<p id="warning">Installing replaces the current firmware and may erase saved settings. Back up anything you need first.</p>
+<div id="installer"></div>
+<p id="state" role="status">Checking browser support…</p>
+<details><summary>Board won’t connect?</summary><p>Try another data cable or USB port. Hold BOOT, tap RESET, then release BOOT and reconnect. After flashing, tap RESET if the dashboard does not appear.</p></details>
+</section>
+</main>
+<footer><a href="https://github.com/zmalkani/mbcV2#garmin-forerunner-70">Garmin setup ↗</a><a id="download" hidden download>Download firmware ↓</a></footer>
+<script type="module" src="./install.js"></script>
+</html>
