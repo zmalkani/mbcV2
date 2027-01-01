@@ -10,14 +10,12 @@ a:hover { color: var(--lime) }
 .action,button { pointer-events: auto; color: #111; display: inline-block; border-radius: 50px; background: var(--lime); border: 0; cursor: pointer; padding: 11px 26px; transition: transform .2s }
 .action:hover,button:hover { transform: scale(1.05); color: #000; background: #f3ff63 }
 .cyd {
-  position: relative;
-  width: min(82vw, clamp(266px, 34vh, 338px));
-  margin: clamp(34px, 5vh, 60px) auto 0;
-  filter: drop-shadow(0 18px 20px #0009);
+  display: block;
+  width: auto;
+  height: min(130vw, clamp(314px, 48vh, 464px));
+  margin: clamp(26px, 4vh, 50px) auto 0;
+  filter: drop-shadow(0 14px 17px #0008);
 }
-.cyd img { display: block; width: 100%; height: auto }
-/* Map the firmware's 240 × 320 framebuffer onto the panel inside the bezel. */
-.cyd .lcd { position: absolute; top: 12%; left: 11.1%; width: 77.9%; filter: brightness(.94) }
 main,footer { width:min(1140px,90%); margin:auto; background:var(--panel) }
 main { margin-top:-60px; padding-bottom:54px }
 nav,footer { display:flex; justify-content:space-between; gap:16px; padding:20px 24px }
