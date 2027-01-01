@@ -1,7 +1,7 @@
 name: Web flasher
 on:
   push:
-    branches: [main, web-flasher]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
