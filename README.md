@@ -2,7 +2,7 @@
 
 PlatformIO Arduino firmware for the ESP32-2432S028R with ILI9341 display and XPT2046 resistive touch. Based on the original `MBC_V7_328P.ino` sketch from version one
 
-## [Install MBC v2 over USB](https://zmalkani.github.io/mbcV2/)
+## [Install MBC v2 over USB](https://www.zachmalkani.ca/mbcV2/)
 
 Open the installer in desktop Chrome or Edge with a data cable. Choose your display controller, click **Connect via USB**, select the serial port and confirm installation. Back up existing firmware and settings first. Reset the board after flashing if needed.
 
@@ -85,7 +85,7 @@ g++ -std=c++11 -Iinclude tests/csc.cpp -o /tmp/csc-test && /tmp/csc-test
 
 ## Building the installer
 
-Select GitHub Actions as the publishing source in Settings → Pages. The Web flasher workflow builds all profiles and deploys on pushes to main. To build locally with Python 3.11 in a virtual environment, run
+GitHub Pages serves the root of the `gh-pages` branch. The Web flasher workflow tests and builds all profiles on pushes to main and uploads the complete site as `mbc-web`. Publishing is a separate step so you can check the build before it goes live. To build locally with Python 3.11 in a virtual environment, run
 
 ```sh
 pip install platformio==6.1.18 esptool==4.8.1
@@ -94,3 +94,23 @@ python -m http.server 8000 --directory dist
 ```
 
 Open http://localhost:8000 in a Web Serial browser. Each downloadable binary is a merged image for offset 0x0, including the bootloader, partition table, OTA initialization and firmware. Installing a merged image overwrites the NVS region even without a full chip erase.
+
+### Publish a tested build
+
+From the repository root, use the numeric ID of a successful **Web flasher** run on main. The following commands use GitHub CLI and a temporary worktree. They keep old versioned firmware downloads available for cached manifests.
+
+```sh
+(
+  set -eu
+  : "${RUN_ID:?Set RUN_ID to the successful main workflow run number from the Actions URL}"
+  git fetch origin gh-pages
+  site=$(mktemp -d)
+  git worktree add --detach "$site" origin/gh-pages
+  gh run download "$RUN_ID" -n mbc-web -D "$site"
+  touch "$site/.nojekyll"
+  git -C "$site" add .
+  git -C "$site" commit -m "Publish MBC build $RUN_ID"
+  git -C "$site" push origin HEAD:gh-pages
+  git worktree remove "$site"
+)
+```
